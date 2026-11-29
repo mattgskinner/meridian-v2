@@ -841,6 +841,12 @@ h3 { font-size: 1.25rem; font-weight: 600; }
   box-shadow: var(--shadow-lg);
 }
 
+/* Non-link items (e.g. ABN) don't lift on hover */
+div.contact-item:hover {
+  transform: none;
+  box-shadow: var(--shadow);
+}
+
 .contact-icon {
   width: 44px;
   height: 44px;
