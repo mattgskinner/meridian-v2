@@ -252,7 +252,7 @@ h3 { font-size: 1.25rem; font-weight: 600; }
   position: absolute;
   inset: 0;
   background: var(--charcoal);
-  background-image: url('../images/hero/hero.png');
+  background-image: url('../images/hero/hero.jpg');
   background-size: cover;
   background-position: center;
 }
@@ -290,7 +290,11 @@ h3 { font-size: 1.25rem; font-weight: 600; }
   animation: fadeUp 0.8s ease 0.2s forwards;
 }
 
-.hero-content h1 {
+.hero-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.2;
   color: var(--white);
   margin-bottom: 1.25rem;
   opacity: 0;
