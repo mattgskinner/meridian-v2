@@ -1,0 +1,27 @@
+# Meridian Design & Engineering - production site only (meridiangroup.com.au)
+# Upload to the production public_html folder and rename it to .htaccess
+# Contains redirects and caching rules only - no password protection.
+
+# ---------------------------------------------------------------
+# 1. One address: send http:// and www. to https://meridiangroup.com.au
+# ---------------------------------------------------------------
+RewriteEngine On
+
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://meridiangroup.com.au%{REQUEST_URI} [R=301,L]
+
+# Send /index.html to / so there is only one homepage address
+RewriteCond %{THE_REQUEST} \s/index\.html[\s?] [NC]
+RewriteRule ^index\.html$ https://meridiangroup.com.au/ [R=301,L]
+
+# ---------------------------------------------------------------
+# 2. Caching: browsers re-check pages on every visit (a quick check,
+#    full download only if the page has changed). CSS/JS use ?v= in
+#    index.html, and images keep the host's default caching.
+# ---------------------------------------------------------------
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|xml|txt)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
